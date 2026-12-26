@@ -1,0 +1,28 @@
+{
+  "name": "s01",
+  "width": 1344,
+  "height": 768,
+  "style": "A strict monochrome traditional Chinese ink wash painting (shuimo) on plain aged cream xuan rice paper, flat ink on paper with soft bleeding edges and sparse calligraphic brushwork, distant roof eaves in pale diluted wet ink, foreground bluestone steps and bare old locust tree in dark dry brush, broad untouched empty paper across the upper half, soft diffuse light with no hard shadows, the entire image is black and grey ink on paper except for one thin vermilion-red rim on a coarse clay bowl, like an unmounted scroll painting, not a photograph, not 3D, no saturated colors. ",
+  "anatomy": "ANATOMY AND PHYSICS MUST BE CORRECT: each character has exactly two arms, two hands, five separate normal fingers on each hand, two legs and two feet; no deformed hands, no twisted or claw-like fingers, no fused/missing/extra fingers, no missing or extra arms or hands, no detached or misplaced limbs, no impossible anatomy. No text, no watermark, no logo, no signature, no seals, no calligraphy.",
+  "caption": "Quiet morning atmosphere, pale ink mist confined to the lower middle ground. An elderly Chinese man in a loose worn grey ink-washed cotton jacket stands slightly stooped on the left, seen from a three-quarter back-side view, both hands lightly holding a coarse clay bowl of steaming white rice just above the bluestone step at center-left; a small tabby stray cat sits calmly by the roots of a bare old locust tree on the right, facing left toward the bowl. The lower third holds bluestone steps and gnarled roots; the upper half is blank cream paper.",
+  "items": [
+    {
+      "label": "character",
+      "caption": "An elderly Chinese man in a loose worn grey ink-washed cotton jacket, white hair, slightly stooped, seen from a three-quarter back-side view, both hands lightly holding a coarse clay bowl, eyes lowered.",
+      "palette": ["ink black", "diluted grey ink"],
+      "box": [0.18, 0.22, 0.44, 0.96]
+    },
+    {
+      "label": "object",
+      "caption": "A coarse clay bowl filled with steaming white rice, with a single thin vermilion-red glaze line on its rim, held above the bluestone step; a thin wisp of steam rising.",
+      "palette": ["ink black", "paper white", "vermilion red"],
+      "box": [0.39, 0.58, 0.56, 0.83]
+    },
+    {
+      "label": "object",
+      "caption": "A small tabby stray cat drawn in grey ink strokes, seated by the roots of a bare old locust tree, facing left toward the bowl.",
+      "palette": ["ink black", "diluted grey ink"],
+      "box": [0.65, 0.60, 0.84, 0.92]
+    }
+  ]
+}

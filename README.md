@@ -1,13 +1,20 @@
 # double-bear-skills
 
-软软 × 熊宝自有 IP 短视频技能合集。每个 skill 一个顶层目录，本文件汇总各 skill 的调用话术，方便快速查阅。
+软软 × 熊宝自有 IP 短视频技能合集，含本地水墨短片实拍链路与项目复盘。每个 skill 一个顶层目录，本文件汇总各 skill 的调用话术，方便快速查阅。
 
 ## 技能列表
 
 | Skill | 用途 |
 |---|---|
 | [`mengwu-shortvideo-h3`](mengwu-shortvideo-h3/) | 萌物 / 自有 IP 角色互动短视频：30 秒分镜稿 + MiniMax H3 Ref2VA 提示词 |
+| [`ink-shortfilm-local-h3`](ink-shortfilm-local-h3/) | 国风水墨短片本地实拍：MOSS-Image 精确控位首帧 + MiniMax H3 I2VA + PyAV 后期合成 |
 | [`anime-style-transfer`](anime-style-transfer/) | 动漫风格迁移 |
+
+## 项目复盘
+
+| 日期 | 项目 | 复盘 |
+|---|---|---|
+| 2026-12-26 | 《一碗饭》30 秒国风水墨短片（本地 MOSS + H3） | [`retrospectives/bowl-of-rice-2026-12-26.md`](retrospectives/bowl-of-rice-2026-12-26.md) |
 
 ---
 
@@ -135,11 +142,41 @@ BPM 太快，降到 100
 
 ---
 
+## ink-shortfilm-local-h3
+
+在本机 FreeVideo 引擎上端到端制作国风水墨 AI 短片：MOSS-Image 布局 JSON 精确控位首帧 → MiniMax H3 I2VA 逐镜生成 → PyAV 拼接、宣纸留白过渡与配乐合成。全程本地，不调用云端。
+
+**最简话术**
+
+```text
+用本地 H3 做一支 30 秒国风水墨短片：一个老人每天给流浪猫留一碗饭，有一天猫带来了一只小猫
+```
+
+**指定流程 / 修复问题**
+
+```text
+按 ink-shortfilm-local-h3 的流程做成 5 镜水墨短片，首帧站位用 MOSS 布局控一下
+```
+
+```text
+水墨跑偏成彩铅了，两只碗画成三只，按 MOSS 拆框重出首帧
+```
+
+---
+
 ## 文件说明
 
 每个 skill 目录内：
 
 - `SKILL.md`：触发条件、工作流、硬规则速查、资源索引
+- `references/`：按主题拆分的规范与实测避坑（按需加载）
+- `scripts/`：可复用脚本（不进上下文，直接执行）
+- `assets/`：模板与约束块
+
+`mengwu-shortvideo-h3/` 另有：
+
 - `references/hard-rules.md`：十条通用硬规则（**规则唯一改动入口**）
 - `references/h3-ref2va-format.md`：H3 六段式格式规范
 - `references/music-driven-template.md`：音乐驱动型专用模板（五条规则 + 逐拍写法 + 骨架）
+
+`retrospectives/`：项目复盘记录，沉淀实测数据与迭代轨迹。
