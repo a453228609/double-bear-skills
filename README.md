@@ -9,12 +9,14 @@
 | [`mengwu-shortvideo-h3`](mengwu-shortvideo-h3/) | 萌物 / 自有 IP 角色互动短视频：30 秒分镜稿 + MiniMax H3 Ref2VA 提示词 |
 | [`ink-shortfilm-local-h3`](ink-shortfilm-local-h3/) | 国风水墨短片本地实拍：MOSS-Image 精确控位首帧 + MiniMax H3 I2VA + PyAV 后期合成 |
 | [`anime-style-transfer`](anime-style-transfer/) | 动漫风格迁移 |
+| [`cinematic-dialogue-remix-storyboard`](cinematic-dialogue-remix-storyboard/) | 参照现成分镜稿改编经典对手戏，套入 @熊宝 / @王软软 自有角色 |
 
 ## 项目复盘
 
 | 日期 | 项目 | 复盘 |
 |---|---|---|
 | 2026-12-26 | 《一碗饭》30 秒国风水墨短片（本地 MOSS + H3） | [`retrospectives/bowl-of-rice-2026-12-26.md`](retrospectives/bowl-of-rice-2026-12-26.md) |
+| 2026-12-30 | 《无间道》天台见面 25 秒分镜改编 | [`retrospectives/infernal-affairs-storyboard-2026-12-30.md`](retrospectives/infernal-affairs-storyboard-2026-12-30.md) |
 
 ---
 
@@ -161,6 +163,37 @@ BPM 太快，降到 100
 ```text
 水墨跑偏成彩铅了，两只碗画成三只，按 MOSS 拆框重出首帧
 ```
+
+---
+
+## cinematic-dialogue-remix-storyboard
+
+参照一份现成分镜稿的格式、颗粒度与镜头语法，把另一段经典对手戏改编成同规格的 25 秒级写实分镜，并把自有 IP 角色只读套入（`@熊宝`、`@王软软` 外貌 100% 由参考图定义，剧情服装与环境一律写成外加设定）。含台词考据、180 度轴线与越肩前景、时间码与语速预算、声线锁定、AU 表情动作化、声音字段互斥、解剖学负面约束内置，以及 `scripts/validate_storyboard.py` 静态校验。
+
+**最简话术（贴样板 + 点目标桥段）**
+
+```text
+参照下面提供的分镜稿，帮我拆一份《无间道》经典天台见面的分镜稿出来，角色就用我的熊宝和软软，
+【粘贴现成的 25 秒分镜稿全文】
+```
+
+**换个桥段 / 换个规格**
+
+```text
+照这个格式，把《花样年华》楼梯擦肩那段改成 25 秒分镜，熊宝和软软出演，保持同样的硬切和克制运镜
+```
+
+```text
+按上面这份分镜的颗粒度重拆，台词逐字核对原片，别加道具，结尾定格 0.4 秒直接结束
+```
+
+**产出后自检**
+
+```bash
+python cinematic-dialogue-remix-storyboard/scripts/validate_storyboard.py 分镜稿.md --duration 25.0
+```
+
+> **提醒**：贴出的样板只继承格式与镜头语法，样板里的年代、天气、室内外不要带进目标桥段；经典台词必须联网逐字核对，避免凭记忆把「没的选」写成「没得选择」、「谁知道？」写成「谁知道呢」。
 
 ---
 
