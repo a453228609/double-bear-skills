@@ -2,11 +2,11 @@
 name: mengwu-shortvideo-h3
 display_name: 萌物短视频分镜与 H3 提示词
 display_name_en: Mengwu Short Video Storyboard & H3 Prompts
-description: 为萌物/自有 IP 角色（自有参考图固定角色，如软软、熊宝）生成互动短视频分镜与 MiniMax H3 Ref2VA 提示词，支持剧情向与卡点舞/蹦迪音乐驱动型两种模式。当用户要求制作萌物/玩偶/吉祥物短视频、写分镜、写 H3 提示词，或要求卡点舞、蹦迪、打碟、踩点视频、节奏卡点类创意，或反馈角色被换、语速异常、念出角色名、多生肢体、道具数量错乱、剧情不连贯等问题时，应使用本 skill。内含六轮实测迭代固化的十条硬规则及音乐驱动型模板。
-description_zh: 为萌物/自有 IP 角色生成互动短视频分镜与 MiniMax H3 Ref2VA 提示词，支持剧情向与卡点舞/蹦迪音乐驱动型两种模式，内含十条硬规则与音乐驱动型模板。
-description_en: Generate interactive short-video storyboards and MiniMax H3 Ref2VA prompts for mascot / fixed-reference characters, supporting both narrative and music-driven dance modes, with ten hard rules and a music-driven template.
+description: 为萌物/自有 IP 角色（自有参考图固定角色，如软软、熊宝）生成互动短视频分镜与 MiniMax H3 Ref2VA 提示词，支持剧情向、卡点舞/蹦迪音乐驱动型、以及拿参考视频做同款复刻（首尾帧路线）三种模式。当用户要求制作萌物/玩偶/吉祥物短视频、写分镜、写 H3 提示词，或要求卡点舞、蹦迪、打碟、踩点视频，或丢来参考视频要求"做同款/复刻/用我的角色拍一个"，或反馈角色被换、语速异常、念出角色名、多生肢体、道具数量错乱、剧情不连贯、成片有水印等问题时，应使用本 skill。内含十条硬规则、音乐驱动型模板与同款复刻（首尾帧）模板。
+description_zh: 为萌物/自有 IP 角色生成互动短视频分镜与 MiniMax H3 Ref2VA 提示词，支持剧情向、音乐驱动型、参考视频同款复刻（首尾帧）三种模式，内含十条硬规则、音乐驱动型模板与同款复刻模板。
+description_en: Generate interactive short-video storyboards and MiniMax H3 Ref2VA prompts for mascot / fixed-reference characters, supporting narrative, music-driven dance, and reference-video replica modes, with ten hard rules plus music-driven and replica templates.
 category: writing
-version: 1.1.0
+version: 1.2.0
 author: WorkBuddy
 agent_created: true
 ---
@@ -17,16 +17,18 @@ agent_created: true
 
 把「角色参考图 + 创意关键词」变成可直接生成的萌物互动短视频：先出 30 秒分镜稿，再按 H3 Ref2VA 六段式改写成每条 10 秒的提示词。核心价值在于把实测踩过的坑固化成硬规则，避免同类错误反复出现。
 
-支持两种模式，**先判断再做**：
+支持三种模式，**先判断再做**：
 - **剧情向（默认）**：对白 + 因果转折驱动，如分饼干、雨中共伞、飞升恐高。
 - **音乐驱动型**：音乐 + 节拍驱动，对白极简，如卡点舞、蹦迪、打碟。走 `references/music-driven-template.md`。
+- **同款复刻型**：用户丢来参考视频要求「用我的角色做同款」。保留原片构图/道具/动作时间线，换主体为自有角色。走 `references/replica-frames-template.md`。
 
 ## When to Use
 
 - 用户要做萌物 / 玩偶 / 吉祥物 / 自有 IP 角色的互动短视频。
 - 用户要写分镜稿、H3 提示词，或要把分镜改成 H3 提示词。
 - 用户要求卡点舞、蹦迪、打碟、DJ、踩点 / 跟拍视频、节奏感强的创意。
-- 用户反馈生成结果有问题：角色被换、语速忽快忽慢、念出角色名、多出手脚、道具数量错乱、剧情转折突兀、台词语义不通。
+- 用户丢来参考视频 / 参考图，说「做个同款 / 复刻这个 / 用我的角色拍一个 / 照着这个拍」。
+- 用户反馈生成结果有问题：角色被换、语速忽快忽慢、念出角色名、多出手脚、道具数量错乱、剧情转折突兀、台词语义不通、成片带水印。
 
 ## Workflow
 
@@ -36,11 +38,20 @@ agent_created: true
 - 角色的外貌、体型比例、颜色、服装、五官**完全由参考图定义**，提示词里禁止添加任何外观形容词（cream-white、chibi、brown 等）。
 - 道具、动作、场景属于外加元素，写成 `added as a held prop` / `added as a scene prop`，与角色本身严格区分。
 
-### 1.5 判断模式（新增）
+### 1.5 判断模式（先判再做）
 
 - 出现「卡点 / 蹦迪 / 打碟 / DJ / 踩点 / 跟拍 / 节奏」等关键词 → **音乐驱动型**，加载 `references/music-driven-template.md`，按其中骨架走。
+- 用户丢来一段参考视频 / 参考图，说「做同款 / 复刻 / 用我的角色拍一个」→ **同款复刻型**，加载 `references/replica-frames-template.md`，按其中流程走。
 - 否则 → **剧情向**，按下面默认流程走。
-- 两种模式都遵守十条硬规则；音乐驱动型额外遵守模板里的五条专用规则。
+- 三种模式都遵守十条硬规则；音乐驱动型额外遵守模板里的五条专用规则。
+
+### 1.6 同款复刻型（专用流程速览，细节见模板）
+
+1. **拆原片**：ffmpeg 看流信息、1fps 联系表 + 关键处 2fps 抽帧、四角裁切查水印 → 产出到 0.5s 的时间线表。
+2. **角色映射**：按原片功能位映射（动作位→熊宝，反应位→软软），画风冲突时把场景统一到角色画风，绝不改角色。
+3. **选路线**：默认 A 首尾帧（ImageGen 首帧 → ImageGen 编辑尾帧 → VideoGen 首尾帧）；动作复杂才用 B 参考视频。**frames 与 references 不能同一次调用混用。**
+4. **首帧 / 尾帧 / 视频提示词**：按模板的骨架逐段写；风格沿用模板里的「奶油暖调·节日萌物」配方。
+5. **验收**：联系表看动作顺序、四角裁切查水印、逐帧看手；生成前先告诉用户积分预算。
 
 ### 2. 写分镜稿
 
@@ -91,3 +102,6 @@ H3 Ref2VA 六段式格式规范、标签规则、时长约束与标准模板骨�
 
 ### references/music-driven-template.md（音乐驱动型）
 卡点舞 / 蹦迪 / 打碟类的专用模板：与剧情向的差异对照、五条专用规则、`<Audio 1>` 用法、逐拍标注写法、重复型动作设计、六段式骨架与降级方案。**新增或调整音乐驱动型规则时改这里。**
+
+### references/replica-frames-template.md（同款复刻型）
+参考视频 → 自有角色的同款复刻模板：拆原片方法、角色功能位映射、首尾帧 vs 参考视频两条路线、首帧/尾帧/视频提示词骨架、奶油暖调节日萌物风格配方、实测坑（PNG 爆栈、景别推近、花字时机、验水印）、积分预算与自检清单。**新增或调整同款复刻规范时改这里。**

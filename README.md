@@ -8,7 +8,7 @@
 
 | Skill | 简介 | 用法 |
 |---|---|---|
-| `mengwu-shortvideo-h3` | 为 `@王软软` / `@熊宝` 生成互动短视频分镜与 MiniMax H3 Ref2VA 提示词，支持剧情向与卡点舞两类 | [README](mengwu-shortvideo-h3/README.md) |
+| `mengwu-shortvideo-h3` | 为 `@王软软` / `@熊宝` 生成互动短视频分镜与 MiniMax H3 Ref2VA 提示词，支持剧情向、卡点舞与参考视频同款复刻（首尾帧）三类 | [README](mengwu-shortvideo-h3/README.md) |
 | `cinematic-dialogue-remix-storyboard` | 参照现成分镜稿的格式与镜头语法，改编经典对手戏并只读套入自有角色 | [README](cinematic-dialogue-remix-storyboard/README.md) |
 
 ### 影像生成与风格处理
@@ -24,6 +24,7 @@
 |---|---|---|
 | 2026-12-26 | 《一碗饭》30 秒国风水墨短片（本地 MOSS + H3） | [`retrospectives/bowl-of-rice-2026-12-26.md`](retrospectives/bowl-of-rice-2026-12-26.md) |
 | 2026-12-30 | 《无间道》天台见面 25 秒分镜改编 | [`retrospectives/infernal-affairs-storyboard-2026-12-30.md`](retrospectives/infernal-affairs-storyboard-2026-12-30.md) |
+| 2026-12-31 | 《跨年 2026→2027》同款复刻（软软 & 熊宝） | [`retrospectives/cross-year-2027-replica-2026-12-31.md`](retrospectives/cross-year-2027-replica-2026-12-31.md) |
 
 ## 仓库结构
 
